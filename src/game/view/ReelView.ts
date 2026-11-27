@@ -1,21 +1,28 @@
 import gsap from 'gsap';
 import { BlurFilter, Container, Graphics, Sprite } from 'pixi.js';
 import { LAYOUT, ROW_COUNT, type SymbolId } from '../config';
-import type { SymbolTextures } from './symbolTextures';
+import type { SymbolTextures } from './symbolArt';
+
+export interface ReelSpin {
+  /** Symbols travelled on top of the base distance; staggers the stops and builds anticipation. */
+  extraDistance: number;
+  /** Seconds before this reel starts moving. */
+  delay: number;
+  turbo: boolean;
+  /** Called at the moment the reel first reaches its final position, before the bounce settles. */
+  onLand: () => void;
+}
 
 /** One sprite per visible row plus one that waits above the window. */
 const SLOT_COUNT = ROW_COUNT + 1;
 
-/** Reel speed at full spin, in symbols per second. */
-const SPEED = 22;
-const BASE_DISTANCE = 16;
+const MOTION = {
+  normal: { speed: 24, baseDistance: 16 },
+  turbo: { speed: 36, baseDistance: 9 },
+} as const;
 const ACCELERATION_DISTANCE = 2;
 const DECELERATION_DISTANCE = 3;
 const OVERSHOOT = 1;
-// Durations are derived from the eases so the reel speed is continuous between phases:
-// `power1.in` ends at 2·d/t and `back.out(s)` starts at (s + 3)·d/t.
-const ACCELERATION_TIME = (2 * ACCELERATION_DISTANCE) / SPEED;
-const DECELERATION_TIME = ((OVERSHOOT + 3) * DECELERATION_DISTANCE) / SPEED;
 const MAX_BLUR = 10;
 const HURRY_TIME_SCALE = 3.5;
 
@@ -73,12 +80,18 @@ export class ReelView {
     this.layout();
   }
 
-  /** Spins and stops on `column`. `extraDistance` and `delay` stagger the reels. */
-  spinTo(column: readonly SymbolId[], extraDistance: number, delay: number): Promise<void> {
+  /** Spins and stops on `column`. */
+  spinTo(column: readonly SymbolId[], { extraDistance, delay, turbo, onLand }: ReelSpin): Promise<void> {
+    const { speed, baseDistance } = turbo ? MOTION.turbo : MOTION.normal;
+    // Durations are derived from the eases so the reel speed is continuous between phases:
+    // `power1.in` ends at 2·d/t and `back.out(s)` starts at (s + 3)·d/t.
+    const accelerationTime = (2 * ACCELERATION_DISTANCE) / speed;
+    const decelerationTime = ((OVERSHOOT + 3) * DECELERATION_DISTANCE) / speed;
+
     const start = Math.round(this.position);
-    const distance = BASE_DISTANCE + extraDistance;
-    const cruiseTime = (distance - ACCELERATION_DISTANCE - DECELERATION_DISTANCE) / SPEED;
-    const decelerationStart = ACCELERATION_TIME + cruiseTime;
+    const distance = baseDistance + extraDistance;
+    const cruiseTime = (distance - ACCELERATION_DISTANCE - DECELERATION_DISTANCE) / speed;
+    const decelerationStart = accelerationTime + cruiseTime;
 
     this.position = start;
     this.endPosition = start + distance;
@@ -97,11 +110,13 @@ export class ReelView {
             resolve();
           },
         })
-        .to(this, { position: start + ACCELERATION_DISTANCE, duration: ACCELERATION_TIME, ease: 'power1.in' })
+        .to(this, { position: start + ACCELERATION_DISTANCE, duration: accelerationTime, ease: 'power1.in' })
         .to(this, { position: this.endPosition - DECELERATION_DISTANCE, duration: cruiseTime, ease: 'none' })
-        .to(this, { position: this.endPosition, duration: DECELERATION_TIME, ease: `back.out(${OVERSHOOT})` })
-        .to(this.blur, { strengthY: MAX_BLUR, duration: ACCELERATION_TIME, ease: 'power1.in' }, 0)
-        .to(this.blur, { strengthY: 0, duration: DECELERATION_TIME / 2, ease: 'power1.out' }, decelerationStart);
+        .to(this, { position: this.endPosition, duration: decelerationTime, ease: `back.out(${OVERSHOOT})` })
+        .to(this.blur, { strengthY: MAX_BLUR, duration: accelerationTime, ease: 'power1.in' }, 0)
+        .to(this.blur, { strengthY: 0, duration: decelerationTime / 2, ease: 'power1.out' }, decelerationStart)
+        // `back.out(1)` crosses its end value exactly halfway through, then overshoots and settles.
+        .call(onLand, undefined, decelerationStart + decelerationTime / 2);
     });
   }
 

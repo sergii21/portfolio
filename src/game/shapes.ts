@@ -22,16 +22,13 @@ export function starPolygon(points: number, outerRadius: number, innerRadius: nu
   });
 }
 
-/**
- * Outline of a symbol shape that fits a circle of the given radius, or `null`
- * for a circle. Shared by the PixiJS textures and the SVG icons in the paytable.
- */
-export function shapeOutline(shape: ShapeDef, radius: number): Point[] | null {
+/** Outline of a symbol shape that fits a circle of the given radius. */
+export function shapeOutline(shape: ShapeDef, radius: number): Point[] {
   switch (shape.kind) {
-    case 'circle':
-      return null;
+    case 'round':
+      return regularPolygon(shape.facets, radius, Math.PI / shape.facets);
     case 'star':
-      return starPolygon(shape.points, radius * 1.12, radius * 1.12 * shape.innerRatio);
+      return starPolygon(shape.points, radius * 1.14, radius * 1.14 * shape.innerRatio);
     case 'polygon': {
       const size = radius * (shape.scale ?? 1);
       const squashX = shape.squashX ?? 1;
