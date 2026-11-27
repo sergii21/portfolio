@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serhii Nahornyi — Front-End Portfolio</title>
+<meta name="author" content="Serhii Nahornyi">
+<meta name="description" content="Selected front-end projects by Serhii Nahornyi, Senior Front-End Engineer: iGaming platform work at GiG, energy-management SaaS, analytics dashboards.">
+<style>
+  :root {
+    --fg: #111;
+    --muted: #555;
+    --rule: #111;
+    --bg: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #ececec;
+      --muted: #a3a3a3;
+      --rule: #ececec;
+      --bg: #121212;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--fg);
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  body { margin: 0; }
+  .page { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+
+  p, ul, h1, h2, h3 { margin: 0; padding: 0; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  /* Header */
+  h1 { font-size: 2.25rem; line-height: 1.15; font-weight: 700; }
+  .headline { font-size: 1.125rem; font-weight: 700; color: var(--muted); margin-top: 0.25rem; }
+  .contact { margin-top: 0.6rem; color: var(--muted); }
+
+  /* Sections */
+  section { margin-top: 2.25rem; }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0.6rem;
+  }
+  .context { color: var(--muted); }
+
+  /* Projects */
+  .proj { margin-top: 1.1rem; }
+  h3 { font-size: 1rem; font-weight: 700; }
+  ul { margin-top: 0.25rem; padding-left: 1.15rem; }
+  li { margin-bottom: 0.2rem; }
+  .stack { margin-top: 1.1rem; color: var(--muted); }
+  .stack strong { color: var(--fg); }
+
+  @media (max-width: 30rem) {
+    .page { padding-top: 2rem; }
+    h1 { font-size: 1.85rem; }
+  }
+
+  @media print {
+    :root { --fg: #111; --muted: #444; --rule: #111; --bg: #fff; }
+    html { font-size: 10pt; }
+    .page { max-width: none; padding: 0; }
+    a { text-decoration: none; }
+    .proj, li, .stack { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Serhii Nahornyi</h1>
+  <p class="headline">Portfolio — Selected Front-End Projects</p>
+  <p class="contact">Ukraine · <a href="mailto:serjvnet@gmail.com">serjvnet@gmail.com</a> · <a href="https://www.linkedin.com/in/serhii-n-39a28247/">linkedin.com/in/serhii-n-39a28247</a> · <a href="https://github.com/sergii21">github.com/sergii21</a></p>
+</header>
+
+<main>
+
+<section>
+  <h2>About</h2>
+  <p>Senior Front-End Engineer with 15+ years building production web applications in JavaScript and TypeScript. This portfolio covers selected commercial projects, starting with current iGaming work at GiG: a shared front-end framework, casino and sportsbook brand sites, payments and back-office tooling.</p>
+</section>
+
+<section>
+  <h2>iGaming Platform — GiG (Gaming Innovation Group), Mar 2025 – Present</h2>
+  <p class="context">Senior Front-End Developer on a multi-brand iGaming platform (casino &amp; sportsbook). Brand sites including OhMyWin, JackpotSpins, Goldahoy and Kirgo are built on one shared front-end framework.</p>
+
+  <div class="proj">
+    <h3>WandX: Vue 3/Lit rewrite of the shared front-end framework</h3>
+    <ul>
+      <li>Drive the migration of the shared framework behind the brand sites to its Vue 3/Lit rewrite, into production.</li>
+      <li>Repeatedly integrate successive framework releases across JackpotSpins, Goldahoy, Kirgo and OhMyWin.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <h3>OhMyWin: wallet, rewards and promotions UI</h3>
+    <ul>
+      <li>Build the wallet, rewards and promotions UI of the OhMyWin brand site, including reward modals.</li>
+      <li>Shadow DOM–compatible promotion components wired to CoreX cashier deposits.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <h3>Cashier and payments integration (Galleon/CoreX)</h3>
+    <ul>
+      <li>Own cashier and payments integration across multiple brands.</li>
+      <li>Build and maintain deposit/withdrawal flows for Paysafe, Paytech, Paymongo, Interac, Apple Pay and Google Pay.</li>
+      <li>Ship production payment configurations for Goldahoy, JackpotSpins and OhMyWin.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <h3>KYC and Sweepstakes flows in the shared framework</h3>
+    <ul>
+      <li>Strengthened compliance-critical flows, including KYC verification and Sweepstakes redemption logic.</li>
+      <li>Implemented in the shared framework, so the logic is used across every brand rather than a single site.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <h3>Back-office application</h3>
+    <ul>
+      <li>Bootstrapped from scratch with Angular and NgRx.</li>
+      <li>Covers authentication, player management and permissioned balance/user editing.</li>
+    </ul>
+  </div>
+
+  <p class="stack"><strong>Stack at GiG:</strong> TypeScript, Vue 2/3, Lit, Web Components, Angular, NgRx, Astro, Nx/Lerna, Vite/Rollup, Node.js, Jest, Storybook</p>
+</section>
+
+<section>
+  <h2>Energy-Management SaaS — Luxoft, 2021 – 2025</h2>
+  <p class="context">Senior Front-End Developer on a multi-tenant, ISO 50001–compliant SaaS platform (AWS) used by large industrial manufacturers to track and reduce energy consumption (electricity, gas, water), with ML-driven consumption forecasting.</p>
+
+  <div class="proj">
+    <h3>Platform UI redesign and shared component library</h3>
+    <ul>
+      <li>Redesigned the platform UI for responsiveness and visual consistency.</li>
+      <li>Built a shared component library adopted across the product.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <h3>Framework migration and state management</h3>
+    <ul>
+      <li>Directed the migration to current Angular, Angular Material, Highcharts and Ag-Grid.</li>
+      <li>Introduced NgRx for predictable state management across the app.</li>
+      <li>Led the front-end function as the most senior front-end engineer on the project, owning technical decisions end to end.</li>
+    </ul>
+  </div>
+
+  <p class="stack"><strong>Stack at Luxoft:</strong> TypeScript, Angular, Angular Material, NgRx, RxJS, Highcharts, Ag-Grid, Gridster2, Formly, SASS</p>
+</section>
+
+<section>
+  <h2>Energy-Sector SaaS Clients — Infopulse, 2016 – 2021</h2>
+  <p class="context">Senior Front-End Developer across three successive client engagements, growing from feature development into technical leadership.</p>
+
+  <div class="proj">
+    <h3>Configurable analytics dashboards</h3>
+    <ul>
+      <li>Built configurable analytics dashboards (SPA) with live statistics, historical charts and consumption predictions.</li>
+      <li>Wrote proofs of concept and drove front-end architecture decisions ahead of feature build-out and deployment.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <h3>Angular major-version migrations</h3>
+    <ul>
+      <li>Migrated production Angular applications forward across major versions (4 to 15) without disrupting delivery.</li>
+      <li>Led a dedicated front-end team: owned architecture decisions, sprint planning/estimation and code review.</li>
+    </ul>
+  </div>
+
+  <p class="stack"><strong>Stack at Infopulse:</strong> TypeScript, Angular 4–15, NgRx, RxJS, Angular Material, Kendo UI, Bootstrap, D3.js, Nest.js, SASS/LESS</p>
+</section>
+
+<section>
+  <h2>Earlier Work — Win Interactive LLC &amp; Spilna Sprava, 2011 – 2016</h2>
+  <div class="proj" style="margin-top:0">
+    <h3>Legacy jQuery to Angular.js migration</h3>
+    <ul>
+      <li>Migrated a legacy jQuery application to Angular.js and optimized front-end performance.</li>
+      <li>Earlier built UI components and page layouts (HTML/CSS/jQuery) for client sites with an international team.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+</div>
+</body>
+</html>
